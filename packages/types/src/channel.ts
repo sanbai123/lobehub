@@ -903,6 +903,11 @@ export type ChannelReplyJob = Pick<
 >;
 
 export interface ChannelPublicThread {
+  /**
+   * The person who opened the Thread; besides Channel admins they may archive it. Null for Threads
+   * opened before this was recorded; absent in views cached before that.
+   */
+  createdByUserId?: string | null;
   followerMemberIds: string[];
   id: string;
   /**
